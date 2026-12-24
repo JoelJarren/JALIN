@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F1E8">
+    <meta name="description" content="Meet TrinityDev, the three-person web development team behind JALIN: development, UI design, UX research and QA.">
+
+    <title>Developers — JALIN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- intro.css also holds the shared navbar styles; the intro animation itself is not on this page -->
+    <link rel="stylesheet" href="css/intro.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/developer.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION (same as the landing page) -->
+
+    <nav class="dummy-navbar">
+
+        <a class="navbar-brand" href="index.html" aria-label="JALIN Home">
+            <img src="assets/jalin-emblem.png" alt="JALIN Emblem">
+            <img src="assets/jalin-wordmark.png" alt="JALIN">
+        </a>
+
+        <div class="navbar-links">
+            <a href="index.html#about">About</a>
+            <a href="index.html#features">Features</a>
+            <a href="index.html#translator">Translator</a>
+            <a href="index.html#how">How it works</a>
+            <a href="developer.html" aria-current="page">Developers</a>
+            <a href="login.html">Log in</a>
+        </div>
+
+        <button
+            class="mobile-menu"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+    </nav>
+
+    <button class="mobile-nav-backdrop" id="mobileNavBackdrop" type="button" aria-label="Close navigation" hidden></button>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#translator">Translator</a>
+        <a href="index.html#how">How it works</a>
+        <a href="developer.html" aria-current="page">Developers</a>
+        <a href="login.html">Log in</a>
+    </nav>
+
+    <main class="main-content dev-page">
+
+        <!-- INTRO -->
+
+        <section class="dev-hero" aria-labelledby="devTitle">
+            <span class="eyebrow">OUR TEAM</span>
+            <h1 id="devTitle">Meet<br><em>TrinityDev.</em></h1>
+            <p>
+                We are a collaborative development team responsible for designing,
+                developing, testing, and delivering innovative web solutions.
+                We combine technical development, creative design, and user-focused
+                research to create functional and meaningful digital experiences.
+            </p>
+        </section>
+
+
+        <!-- TEAM: edit names, roles, responsibilities and photos directly below -->
+
+        <section class="dev-team" aria-label="The developers">
+            <ul class="dev-grid">
+                <li class="dev-card dev-card--lead" data-tone="teal">
+                    <div class="dev-photo">
+                        <img src="assets/team/potojoel.webp" alt="Joel Jarren" width="1000" height="1227" decoding="async">
+                    </div>
+                    <div class="dev-body">
+                        <h2>Joel Jarren</h2>
+                        <p class="dev-role">Team Leader & Lead Developer</p>
+                        <ul class="dev-duties" aria-label="Responsibilities of Joel Jarren">
+                            <li>Project leadership & management</li>
+                            <li>Backend development</li>
+                            <li>Database & system architecture</li>
+                            <li>API integration and GitHub management</li>
+                            <li>Technical decisions and debugging</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="dev-card" data-tone="sage">
+                    <div class="dev-photo">
+                        <img src="assets/team/potoadam.webp" alt="M. Adam Al-Fatih" width="1000" height="1332" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dev-body">
+                        <h2>M. Adam Al-Fatih</h2>
+                        <p class="dev-role">UI Designer & Frontend Developer</p>
+                        <ul class="dev-duties" aria-label="Responsibilities of M. Adam Al-Fatih">
+                            <li>UI/UX design implementation</li>
+                            <li>Website layout and visual design</li>
+                            <li>Frontend development</li>
+                            <li>Responsive design</li>
+                            <li>Interactive components</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="dev-card" data-tone="blue">
+                    <div class="dev-photo">
+                        <img src="assets/team/potoasti.jpeg" alt="Kholilatul Asti" width="1000" height="1332" loading="lazy" decoding="async">
+                    </div>
+                    <div class="dev-body">
+                        <h2>Kholilatul Asti</h2>
+                        <p class="dev-role">UX Researcher, QA & Documentation</p>
+                        <ul class="dev-duties" aria-label="Responsibilities of Kholilatul Asti">
+                            <li>User research and needs analysis</li>
+                            <li>UX evaluation</li>
+                            <li>Quality assurance and testing</li>
+                            <li>Bug identification</li>
+                            <li>Documentation and proposal preparation</li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- TECH STACK -->
+
+        <section class="dev-tech" id="tech-stack" aria-labelledby="techTitle">
+            <h2 class="dev-tech-title" id="techTitle">BUILT AND DESIGNED WITH</h2>
+            <ul class="dev-tech-list">
+                    <li><span class="mono" aria-hidden="true">JS</span>JavaScript</li>
+                    <li><span class="mono" aria-hidden="true">CSS</span>CSS</li>
+                    <li><span class="mono" aria-hidden="true">HTML</span>HTML</li>
+                    <li><span class="mono" aria-hidden="true">PHP</span>PHP</li>
+                    <li><span class="mono" aria-hidden="true">SQL</span>MySQL</li>
+                    <li><span class="mono" aria-hidden="true">Fig</span>Figma</li>
+            </ul>
+            <p class="dev-tech-note">JALIN combines a responsive frontend with a PHP API and MySQL database for accounts, courses, and learning progress.</p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (same as the landing page) -->
+
+    <footer class="site-footer">
+
+            <div class="footer-inner">
+
+                <div class="footer-about">
+
+                    <a class="footer-brand" href="index.html" aria-label="JALIN home">
+                        <span class="footer-logo"><img src="assets/jalin-emblem.png" alt=""></span>
+                        JALIN
+                    </a>
+
+                    <p>
+                        A welcoming space to learn languages and connect
+                        with one another through sign and spoken language.
+                    </p>
+
+                    <ul class="footer-contact">
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=trinitydev03%40gmail.com"
+                                target="_blank" rel="noopener noreferrer">
+                                trinitydev03@gmail.com
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+                <nav class="footer-col" aria-labelledby="footExplore">
+                    <h2 id="footExplore">Explore</h2>
+                    <ul>
+                        <li><a href="index.html#translator">Sign language translator</a></li>
+                        <li><a href="index.html#features">Language learning</a></li>
+                        <li><a href="index.html#features">Sign dictionary</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-col" aria-labelledby="footAbout">
+                    <h2 id="footAbout">About</h2>
+                    <ul>
+                        <li><a href="index.html#about">About JALIN</a></li>
+                        <li><a href="index.html#how">How it works</a></li>
+                        <li><a href="developer.html" aria-current="page">Developers</a></li>
+                        <li><a href="login.html">Log in</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="footer-base">
+                <span>Connecting beyond language.</span>
+                <span>© 2026 JALIN</span>
+            </div>
+
+        </footer>
+
+    <!-- =================================
+         AUTHENTICATION MODAL
+    ================================== -->
+
+    <div
+        class="auth-modal"
+        id="authModal"
+        aria-hidden="true">
+
+        <div
+            class="auth-backdrop"
+            data-close-modal>
+        </div>
+
+
+        <section
+            class="auth-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="authTitle">
+
+            <!-- CLOSE BUTTON -->
+
+            <button
+                class="auth-close"
+                data-close-modal
+                aria-label="Close">
+                &times;
+            </button>
+
+
+            <!-- JALIN LOGO -->
+
+            <a class="modal-logo" href="#">
+
+                <img
+                    src="assets/jalin-emblem.png"
+                    alt="">
+
+                JALIN
+
+            </a>
+
+
+            <!-- =================================
+                 LOGIN FORM
+            ================================== -->
+
+            <form id="modalLogin" class="auth-content">
+
+                <span class="eyebrow">
+                    WELCOME BACK
+                </span>
+
+                <h2 id="authTitle">
+                    Log in to JALIN
+                </h2>
+
+                <p class="auth-description">
+                    Continue your journey of connection.
+                </p>
+
+
+                <label for="loginEmail">
+                    Email address
+                </label>
+
+                <input
+                    id="loginEmail"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="loginPassword">
+                    Password
+                </label>
+
+                <input
+                    id="loginPassword"
+                    name="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+
+
+                <div class="modal-meta">
+
+                    <label class="remember">
+                        <input
+                            type="checkbox"
+                            name="remember">
+                        Remember me
+                    </label>
+
+                    <button
+                        type="button"
+                        id="forgotPassword">
+                        Forgot password?
+                    </button>
+
+                </div>
+
+
+                <button
+                    class="modal-submit"
+                    type="submit">
+
+                    Log in <span>↗</span>
+
+                </button>
+
+
+                <p class="modal-switch">
+                    New to JALIN?
+
+                    <button
+                        type="button"
+                        data-switch="signup">
+                        Create an account
+                    </button>
+                </p>
+
+            </form>
+
+
+            <!-- =================================
+                 SIGN UP FORM
+            ================================== -->
+
+            <form
+                id="modalSignup"
+                class="auth-content"
+                hidden>
+
+                <span class="eyebrow">
+                    JOIN JALIN
+                </span>
+
+                <h2>
+                    Create your account
+                </h2>
+
+                <p class="auth-description">
+                    Start connecting beyond language.
+                </p>
+
+
+                <label for="signupName">
+                    Full name
+                </label>
+
+                <input
+                    id="signupName"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required>
+
+
+                <label for="signupEmail">
+                    Email address
+                </label>
+
+                <input
+                    id="signupEmail"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required>
+
+
+                <label for="signupPassword">
+                    Password
+                </label>
+
+                <input
+                    id="signupPassword"
+                    name="password"
+                    type="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required>
+
+
+                <button
+                    class="modal-submit"
+                    type="submit">
+
+                    Create account <span>↗</span>
+
+                </button>
+
+
+                <p class="modal-switch">
+                    Already have an account?
+
+                    <button
+                        type="button"
+                        data-switch="login">
+                        Log in
+                    </button>
+                </p>
+
+            </form>
+
+
+            <!-- =================================
+                 FORGOT PASSWORD FORM
+            ================================== -->
+
+            <form
+                id="modalForgot"
+                class="auth-content"
+                hidden>
+
+                <span class="eyebrow">
+                    ACCOUNT RECOVERY
+                </span>
+
+                <h2>
+                    Forgot password?
+                </h2>
+
+                <p class="auth-description">
+                    Enter your email address to continue.
+                </p>
+
+
+                <label for="recoveryEmail">
+                    Email address
+                </label>
+
+                <input
+                    id="recoveryEmail"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required>
+
+
+                <button
+                    class="modal-submit"
+                    type="submit">
+
+                    Continue <span>↗</span>
+
+                </button>
+
+
+                <p class="modal-switch">
+                    Remember your password?
+
+                    <button
+                        type="button"
+                        data-switch="login">
+                        Back to login
+                    </button>
+                </p>
+
+            </form>
+
+
+            <!-- =================================
+                 VERIFY EMAIL FORM
+            ================================== -->
+
+            <form id="modalVerify" class="auth-content" hidden>
+                <span class="eyebrow">VERIFY YOUR EMAIL</span>
+                <h2>Enter your code</h2>
+                <p class="auth-description" id="verifyHint">We sent a 6-digit code to your email address.</p>
+                <label for="verifyCode">6-digit code</label>
+                <input id="verifyCode" name="code" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="8" placeholder="123456" autocomplete="one-time-code" required>
+                <button class="modal-submit" type="submit">Verify and continue <span>↗</span></button>
+                <p class="modal-switch">Didn’t get it? <button type="button" id="resendCode">Resend code</button></p>
+                <p class="modal-switch"><button type="button" data-switch="login">Back to login</button></p>
+            </form>
+
+
+            <!-- =================================
+                 RESET PASSWORD FORM
+            ================================== -->
+
+            <form id="modalReset" class="auth-content" hidden>
+                <span class="eyebrow">ACCOUNT RECOVERY</span>
+                <h2>Choose a new password</h2>
+                <p class="auth-description" id="resetHint">Enter the code we emailed you and a new password.</p>
+                <label for="resetCode">6-digit code</label>
+                <input id="resetCode" name="code" type="text" inputmode="numeric" pattern="[0-9 ]*" maxlength="8" placeholder="123456" autocomplete="one-time-code" required>
+                <label for="resetPassword">New password</label>
+                <input id="resetPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+                <button class="modal-submit" type="submit">Change password <span>↗</span></button>
+                <p class="modal-switch"><button type="button" data-switch="login">Back to login</button></p>
+            </form>
+
+
+            <!-- STATUS MESSAGE -->
+
+            <p
+                class="modal-message"
+                id="authMessage"
+                role="status"
+                aria-live="polite">
+            </p>
+
+
+            <!-- FOOTER -->
+
+            <p class="modal-footer">
+                CONNECTING BEYOND LANGUAGE
+            </p>
+            
+        </section>
+
+    </div>
+
+    <script src="js/site.js" defer></script>
+    <script src="js/language.js" defer></script>
+</body>
+
+</html>
