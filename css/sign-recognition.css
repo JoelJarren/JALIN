@@ -1,0 +1,11 @@
+.sign-recognition { display: grid; gap: 12px; min-width: 0; }
+.sign-rec-preview { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 18px; background: #294e5a; color: #fff; }
+.sign-rec-preview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.sign-rec-preview [hidden] { display: none !important; }
+.sign-rec-status, .sign-rec-help { margin: 0; font-size: 13px; color: var(--muted, #52666b); }
+.sign-rec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sign-rec-actions button { padding: 9px 15px; border: 1px solid #9bb4b9; border-radius: 999px; color: #294e5a; background: #f8f6f0; font: inherit; font-weight: 600; cursor: pointer; }
+.sign-rec-actions button[data-rec-start] { background: #315b68; color: white; border-color: #315b68; }
+.sign-rec-actions button:disabled { opacity: .5; cursor: default; }
+.sign-rec-label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.sign-rec-label textarea { width: 100%; padding: 12px; border: 1px solid #b8cbcd; border-radius: 14px; background: #f8f6f0; color: #263a40; font: inherit; resize: vertical; }

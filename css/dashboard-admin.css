@@ -1,0 +1,214 @@
+/* =========================================================
+   JALIN DASHBOARD — ADDITIONS
+   Styles for the pieces added with the backend: admin pages (course form, tables), the platform overview,
+   the lesson player, and the "courses completed" stat. Uses the existing tokens and does not change any
+   existing rule. Loaded after dashboard-profile.css.
+========================================================= */
+
+/* Overview: a third stat card sits under the two clickable ones. */
+.stat-col { grid-template-rows: none; grid-auto-rows: 1fr; }
+.stat-static { cursor: default; }
+.stat-static:hover { transform: none; box-shadow: none; }
+
+/* Platform overview (admin roles) */
+.plat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.plat-charts .chart-card { grid-column: span 7; }
+.plat-charts > .card:not(.chart-card) { grid-column: span 5; }
+@media (max-width: 1180px) { .plat-charts .chart-card, .plat-charts > .card:not(.chart-card) { grid-column: span 12; } }
+
+/* Activity feed icons for the new activity types */
+.tl-item.is-module .tl-ic, .tl-item.is-course .tl-ic { background: var(--teal); border-color: var(--teal); color: var(--ivory); }
+
+/* Learn: lesson rows are links, and the lesson player */
+a.les { color: inherit; text-decoration: none; }
+a.les:hover { background: var(--paper); }
+.lessons + .lbl, .card > .lbl:first-of-type { margin-top: 18px; }
+.lesson { max-width: 760px; }
+.lesson .card-title { font-size: 26px; margin: 10px 0 6px; }
+.lesson-body { margin: 18px 0 8px; font-size: 16px; line-height: 1.7; }
+.lesson-body p + p { margin-top: 1em; }
+.ic-sm { width: 15px; height: 15px; vertical-align: -2px; }
+
+/* Admin tables */
+.tbl-wrap { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th, .tbl td { padding: 12px 10px; text-align: left; vertical-align: middle; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl thead th { border-top: 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.tbl tbody th { font-weight: 400; white-space: normal; min-width: 200px; }
+.tbl-sub { display: block; font-size: 12.5px; color: var(--muted); }
+.tbl-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; white-space: normal; }
+.tbl-select { width: auto; min-width: 130px; height: 40px; padding: 0 10px; font-size: 14px; }
+.tbl-pager { align-items: center; justify-content: space-between; }
+.tbl-pager .btn-ghost { height: 40px; padding: 0 18px; }
+.chip-s { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; font: 700 12px var(--font-body); color: var(--muted); }
+.chip-s.is-on { background: var(--sage); border-color: transparent; color: var(--teal-deep); }
+.chip-btn { cursor: pointer; }
+.chip-btn:disabled { cursor: not-allowed; opacity: .6; }
+.link-btn.is-danger { color: #8A3B2E; }
+.link-btn:disabled { opacity: .45; cursor: not-allowed; text-decoration: none; }
+
+/* Course form */
+#cf > .card, #cf > .row, #cf > .err { margin-top: 20px; }
+.cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cf-grid .field[type=number] { max-width: 140px; }
+.cf-grid:has(.field[type=number]) { grid-template-columns: 1fr 160px; }
+.cf-lesson { margin-top: 20px; padding: 6px 16px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--ivory); }
+.cf-lesson legend { padding: 0 8px; font: 700 13px var(--font-display); color: var(--teal); }
+.cf-tools { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
+.card-head .cf-tools { margin-top: 0; }
+.cf-cancel { display: inline-flex; align-items: center; text-decoration: none; }
+@media (max-width: 640px) { .cf-grid, .cf-grid:has(.field[type=number]) { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   LEARN PAGE LAYOUT
+========================================================= */
+
+.progress-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; }
+.stat-card .stat-top { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.stat-card .stat-top .ic { color: var(--teal); }
+.stat-card .stat-val { font: 800 clamp(32px, 4vw, 48px)/1.1 'Manrope', sans-serif; color: var(--ink); }
+.stat-card .stat-note { font-size: 13px; color: var(--muted); }
+.stat-card .stat-note b { color: var(--teal); }
+
+/* Course catalog */
+.course-list { display: flex; flex-direction: column; gap: 16px; }
+.course-item { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--ivory); transition: transform .2s; }
+.course-item:hover { transform: translateX(4px); }
+.course-item .course-info { flex: 1; min-width: 0; }
+.course-item .course-info strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+.course-item .course-info .course-kind { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.course-item .course-info .course-level { font-size: 12px; color: var(--teal); margin-top: 4px; }
+.course-item .course-progress { text-align: right; }
+.course-item .course-progress span { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+.course-item .meter-small { width: 80px; }
+.course-item .meter-small i { width: 100%; height: 8px; background: var(--teal); transition: width .5s; }
+
+/* Empty states */
+.empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+
+/* Progress meter */
+.meter-small { width: 100%; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.meter-small i { height: 100%; background: var(--teal); width: 0%; transition: width .5s; }
+
+/* =========================================================
+   ACTIVITY HISTORY LAYOUT
+========================================================= */
+.admin-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.stat-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; }
+.stat-card .stat-top { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.stat-card .stat-top .ic { color: var(--teal); }
+.stat-card .stat-val { font: 800 clamp(32px, 4vw, 48px)/1.1 'Manrope', sans-serif; color: var(--ink); }
+.stat-card .stat-note { font-size: 13px; color: var(--muted); }
+.stat-card .stat-note b { color: var(--teal); }
+
+/* Learner progress cards: keep the metrics aligned and their units quiet. */
+.learning-progress { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 22px 0 28px; }
+.learning-stat { min-width: 0; min-height: 190px; padding: 22px 23px; gap: 12px; border-radius: 22px; }
+.learning-stat .stat-top { min-height: 38px; justify-content: space-between; gap: 10px; font-size: 12px; letter-spacing: .075em; text-transform: uppercase; }
+.learning-stat-icon { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: var(--sage); color: var(--teal); }
+.learning-stat-icon .ic { width: 19px; height: 19px; }
+.learning-progress .learning-stat .stat-val { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin: 4px 0 0; color: var(--teal-deep); font: 800 clamp(32px, 2.5vw, 40px)/1.05 var(--font-display); letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.learning-progress .learning-stat .stat-val sup { position: relative; top: -.32em; font-size: .48em; letter-spacing: -.02em; }
+.learning-progress .learning-stat .stat-val small { color: var(--muted); font: 700 13px/1.2 var(--font-body); letter-spacing: 0; }
+.learning-progress .learning-stat .stat-note { margin-top: auto; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.learning-progress .learning-stat .stat-note b { color: var(--teal); }
+
+/* Admin sections grid */
+.admin-sections { display: grid; gap: 20px; }
+.admin-sections > .card { display: flex; flex-direction: column; }
+.admin-sections.two-col { grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); }
+.admin-sections.three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Management cards follow the same rounded, warm surfaces as the learner dashboard. */
+.admin-summary .stat-card {
+    position: relative;
+    min-height: 154px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--paper);
+    transition: transform .22s var(--ease), border-color .22s, box-shadow .22s;
+}
+.admin-summary .stat-card .stat-top { min-height: 40px; color: var(--muted); font-size: 13px; }
+.admin-summary .stat-card .stat-top .ic { box-sizing: content-box; width: 20px; height: 20px; padding: 10px; border-radius: 14px; background: var(--sage); color: var(--teal); }
+.admin-summary .stat-card .stat-val { margin: 14px 0 3px; color: var(--teal-deep); }
+.admin-summary .stat-card .stat-note { line-height: 1.5; }
+.admin-stat-link { display: block; min-width: 0; border-radius: 24px; color: inherit; text-decoration: none; }
+.admin-stat-link .stat-card { height: 100%; transition: transform .22s var(--ease), border-color .22s, box-shadow .22s; }
+.admin-stat-link:hover .stat-card { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 12px 26px rgba(37, 79, 91, .12); }
+.admin-stat-link:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.admin-sections > .card { padding: 24px; border-radius: 24px; }
+.admin-sections .card-head { margin-bottom: 16px; }
+
+/* Chart bars in admin dashboards */
+.admin-chart .chart .bars { display: flex; align-items: flex-end; gap: 8px; height: 160px; }
+.admin-chart .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.admin-chart .bar { width: 100%; border-radius: 4px 4px 0 0; background: var(--teal); transition: height .5s ease; min-height: 4px; }
+.admin-chart .bar.is-today { background: var(--blue); }
+.admin-chart .bar.is-empty { background: var(--line); }
+.admin-chart .bar-tip { font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+.admin-chart .bar-label { font-size: 11px; color: var(--muted); text-align: center; }
+
+/* Quick action links */
+.qa-list { display: flex; flex-direction: column; gap: 8px; }
+.qa { display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--ivory); text-decoration: none; color: inherit; transition: transform .22s var(--ease), border-color .2s, background .2s, box-shadow .22s; }
+.qa:hover { background: #fff; border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 12px 20px -20px rgba(36, 70, 83, .7); }
+.qa .qa-ic { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 14px; background: var(--sage); color: var(--teal); }
+.qa .qa-ic .ic { width: 20px; height: 20px; }
+.qa > span:not(.qa-ic) { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.qa strong { font-size: 14px; color: var(--ink); }
+.qa small { font-size: 12px; color: var(--muted); }
+.qa .ic-sm { color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 1180px) {
+    .admin-sections.two-col { grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr); }
+    .admin-sections.three-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-sections.three-col > .card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+    .admin-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .learning-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-sections.two-col, .admin-sections.three-col { grid-template-columns: 1fr; }
+    .admin-sections.three-col > .card:last-child { grid-column: auto; }
+}
+
+@media (max-width: 650px) {
+    .admin-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .learning-progress { grid-template-columns: 1fr; gap: 12px; }
+    .learning-stat { min-height: 170px; }
+    .admin-sections { grid-template-columns: 1fr; }
+    .admin-summary .stat-card { min-height: 138px; padding: 16px; border-radius: 20px; }
+    .admin-summary .stat-card .stat-val { font-size: 32px; }
+    .admin-sections > .card { padding: 18px; border-radius: 20px; }
+    .qa { min-height: 64px; padding: 10px 12px; }
+}
+
+/* Timeline for admin activity */
+.timeline { display: flex; flex-direction: column; gap: 16px; }
+.tl-item { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.tl-item:last-child { border-bottom: none; }
+.tl-ic { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--sage); color: var(--teal); }
+.tl-ic .ic { width: 16px; height: 16px; }
+.tl-body { flex: 1; min-width: 0; }
+.tl-body strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+.tl-body span { font-size: 12px; color: var(--muted); }
+.tl-item time { flex-shrink: 0; font-size: 11px; color: var(--muted); margin-top: 2px; }
+#recentCoursesList .timeline { gap: 8px; }
+#recentCoursesList .tl-item { align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--ivory); }
+#recentCoursesList .tl-body { overflow-wrap: anywhere; }
+
+/* Page head */
+.page-head { margin-bottom: 24px; }
+.page-head .eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: .18em; color: var(--teal); margin-bottom: 8px; }
+.page-head .page-title { font: 800 clamp(38px, 5vw, 60px)/1.04 'Manrope', sans-serif; letter-spacing: -.04em; color: var(--ink); margin-bottom: 6px; }
+.page-head .page-sub { font-size: 14px; color: var(--muted); max-width: 600px; }
+
+/* Empty states */
+.empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+
+/* Error cards */
+.error-card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--ivory); text-align: center; }
+.error-card h2 { font: 700 20px 'Manrope', sans-serif; color: var(--ink); margin-bottom: 8px; }
+.error-card p { color: var(--muted); margin-bottom: 16px; }
